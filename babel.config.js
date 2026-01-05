@@ -20,6 +20,8 @@ module.exports = {
           '@hooks': './src/hooks',
           '@provider': './src/provider',
           '@config': './src/config',
+          '@mock': './src/mock',
+          '@type': './src/types',
           // Add other aliases as needed
         },
       },

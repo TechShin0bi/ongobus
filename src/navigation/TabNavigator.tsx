@@ -1,8 +1,9 @@
 import React from 'react';
+import { View, StyleSheet } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { HomeScreen } from '@screens/home/HomeScreen';
 import { TicketScreen } from '@screens/ticket/TicketScreen';
-import { ProfileScreen } from '@screens/profile/ProfileScreen';
+import ProfileScreen from '@screens/profile/ProfileScreen';
 import { useTranslation } from '@hooks/useTranslation';
 import Icon from '@components/common/Icon';
 
@@ -20,36 +21,61 @@ export const TabNavigator = () => {
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
-        tabBarIcon: ({ focused, color, size }) => {
-          let iconName = 'home';
+        headerShown: false,
 
-          if (route.name === 'Home') {
-            iconName = focused ? 'home' : 'home-outline';
-          } else if (route.name === 'Ticket') {
-            iconName = focused ? 'ticket' : 'ticket-outline';
-          } else if (route.name === 'Profile') {
-            iconName = focused ? 'person' : 'person-outline';
+        tabBarShowLabel: true,
+        tabBarLabelStyle: styles.label,
+
+        tabBarStyle: styles.tabBar,
+
+        tabBarActiveTintColor: '#007AFF',
+        tabBarInactiveTintColor: '#8E8E93',
+
+        tabBarIcon: ({ focused, color }) => {
+          let iconName: string = 'home-outline';
+
+          switch (route.name) {
+            case 'Home':
+              iconName = focused ? 'home' : 'home-outline';
+              break;
+            case 'Ticket':
+              iconName = focused ? 'ticket' : 'ticket-outline';
+              break;
+            case 'Profile':
+              iconName = focused ? 'person' : 'person-outline';
+              break;
           }
 
           return (
-            <Icon library="ionicon" name={iconName} size={size} color={color} />
+            <View
+              style={[
+                styles.iconWrapper,
+                focused && styles.iconWrapperActive,
+              ]}
+            >
+              <Icon
+                library="ionicon"
+                name={iconName}
+                size={22}
+                color={focused ? '#007AFF' : '#8E8E93'}
+              />
+            </View>
           );
         },
-        tabBarActiveTintColor: '#007AFF',
-        tabBarInactiveTintColor: 'gray',
-        headerShown: false,
       })}
     >
       <Tab.Screen
         name="Home"
         component={HomeScreen}
-        options={{ title: t('tabs.home') }}
+        options={{ title: t('home.title') }}
       />
+
       <Tab.Screen
         name="Ticket"
         component={TicketScreen}
         options={{ title: t('tabs.tickets') }}
       />
+
       <Tab.Screen
         name="Profile"
         component={ProfileScreen}
@@ -58,3 +84,36 @@ export const TabNavigator = () => {
     </Tab.Navigator>
   );
 };
+
+const styles = StyleSheet.create({
+  tabBar: {
+    height: 72,
+    paddingBottom: 10,
+    paddingTop: 8,
+    borderTopWidth: 0,
+    backgroundColor: '#FFFFFF',
+
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 10,
+  },
+
+  label: {
+    fontSize: 11,
+    fontWeight: '500',
+  },
+
+  iconWrapper: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  iconWrapperActive: {
+    backgroundColor: 'rgba(0, 122, 255, 0.12)',
+  },
+});

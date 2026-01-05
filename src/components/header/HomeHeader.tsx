@@ -45,7 +45,7 @@ export const HomeHeader = () => {
         <IconButton
           icon={
             userProfile ? (
-              <Image source={userProfile} style={styles.profileImage} />
+              <Image source={{uri:"https://randomuser.me/api/portraits/women/1.jpg"}} style={styles.profileImage} />
             ) : (
               <Icon
                 library="ionicon"

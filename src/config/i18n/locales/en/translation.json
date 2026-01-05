@@ -1,4 +1,23 @@
 {
+  "onboarding": {
+    "welcome": {
+      "title": "Welcome to OnGoBus",
+      "description": "Your reliable transportation solution for daily commutes"
+    },
+    "plan": {
+      "title": "Plan Your Journey",
+      "description": "Find the best routes and schedules for your destination"
+    },
+    "ticketing": {
+      "title": "Easy Ticketing",
+      "description": "Book and manage your tickets with just a few taps"
+    },
+    "buttons": {
+      "skip": "Skip",
+      "next": "Next",
+      "getStarted": "Get Started"
+    }
+  },
   "auth": {
     "login": {
       "title": "Welcome Back",

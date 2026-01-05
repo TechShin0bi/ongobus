@@ -1,10 +1,11 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
-import OnboardingScreen from '../screen/auth/OnboardingScreen';
+// import OnboardingScreen from '../screen/auth/OnboardingScreen';
 import LoginScreen from '../screen/auth/LoginScreen';
 import SignupScreen from '../screen/auth/SignupScreen';
 import ForgotPasswordScreen from '../screen/auth/ForgotPasswordScreen';
 import ResetPasswordScreen from '../screen/auth/ResetPasswordScreen';
+import OnboardingScreen from '@screens/onboarding/OnboardingScreen';
 
 export type AuthStackParamList = {
   Onboarding: undefined;

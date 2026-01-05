@@ -11,6 +11,7 @@ import {
   Alert
 } from 'react-native';
 import { TextInput } from '@components/common/TextInput';
+import Card from '@components/common/Card';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { logo } from '../../assets';
@@ -56,7 +57,8 @@ const LoginScreen = () => {
           <Text style={styles.subtitle}>{t('auth.login.subtitle')}</Text>
         </View>
 
-        <View style={styles.formContainer}>
+        <Card style={styles.card}>
+          <View style={styles.formContainer}>
           <TextInput
             leftIcon={{ name: 'mail', library: 'feather' }}
             containerStyle={styles.inputContainer}
@@ -91,13 +93,14 @@ const LoginScreen = () => {
           >
             <Text style={styles.buttonText}>{t('auth.login.loginButton')}</Text>
           </TouchableOpacity>
-
-          <View style={styles.signupContainer}>
-            <Text style={styles.signupText}>{t('auth.login.noAccount')}</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Signup')}>
-              <Text style={styles.signupLink}>{t('auth.login.signup')}</Text>
-            </TouchableOpacity>
           </View>
+        </Card>
+
+        <View style={styles.signupContainer}>
+          <Text style={styles.signupText}>{t('auth.login.noAccount')}</Text>
+          <TouchableOpacity onPress={() => navigation.navigate('Signup')}>
+            <Text style={styles.signupLink}>{t('auth.login.signup')}</Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -112,6 +115,7 @@ const styles = StyleSheet.create({
   scrollContainer: {
     flexGrow: 1,
     padding: 20,
+    justifyContent: 'space-between',
   },
   logoContainer: {
     alignItems: 'center',
@@ -135,6 +139,11 @@ const styles = StyleSheet.create({
   },
   formContainer: {
     width: '100%',
+  },
+  card: {
+    marginTop: 20,
+    marginBottom: 20,
+    paddingBottom: 24,
   },
   inputContainer: {
     marginBottom: 20,
@@ -187,7 +196,9 @@ const styles = StyleSheet.create({
   signupContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 20,
+    marginTop: 'auto',
+    marginBottom: 20,
+    padding: 16,
   },
   signupText: {
     color: '#666',

@@ -1,0 +1,42 @@
+{
+  "auth": {
+    "login": {
+      "title": "Content de te revoir",
+      "subtitle": "Connectez-vous pour continuer",
+      "email": "Email",
+      "password": "Mot de passe",
+      "forgotPassword": "Mot de passe oublié ?",
+      "loginButton": "Connexion",
+      "noAccount": "Vous n'avez pas de compte ? ",
+      "signup": "S'inscrire"
+    },
+    "signup": {
+      "title": "Créer un compte",
+      "fullName": "Nom complet",
+      "email": "Email",
+      "phone": "Numéro de téléphone",
+      "password": "Mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "signupButton": "Créer un compte",
+      "haveAccount": "Vous avez déjà un compte ? ",
+      "login": "Connexion",
+      "errors": {
+        "fullName": "Veuillez entrer votre nom complet",
+        "email": "Veuillez entrer une adresse email valide",
+        "phone": "Veuillez entrer un numéro de téléphone valide",
+        "passwordLength": "Le mot de passe doit contenir au moins 6 caractères",
+        "passwordMatch": "Les mots de passe ne correspondent pas"
+      }
+    }
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "errors": {
+      "generic": "Une erreur s'est produite. Veuillez réessayer."
+    },
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "ok": "OK"
+  }
+}

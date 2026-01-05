@@ -1,0 +1,42 @@
+{
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to continue",
+      "email": "Email",
+      "password": "Password",
+      "forgotPassword": "Forgot Password?",
+      "loginButton": "Login",
+      "noAccount": "Don't have an account? ",
+      "signup": "Sign Up"
+    },
+    "signup": {
+      "title": "Create Account",
+      "fullName": "Full Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "signupButton": "Create Account",
+      "haveAccount": "Already have an account? ",
+      "login": "Login",
+      "errors": {
+        "fullName": "Please enter your full name",
+        "email": "Please enter a valid email address",
+        "phone": "Please enter a valid phone number",
+        "passwordLength": "Password must be at least 6 characters long",
+        "passwordMatch": "Passwords do not match"
+      }
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "errors": {
+      "generic": "An error occurred. Please try again."
+    },
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "ok": "OK"
+  }
+}

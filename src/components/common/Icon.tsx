@@ -6,6 +6,8 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { Feather } from '@react-native-vector-icons/feather';
 import { AntDesign } from '@react-native-vector-icons/ant-design';
 import { Entypo } from '@react-native-vector-icons/entypo';
+import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
+
 
 export type IconLibrary =
   | 'material'
@@ -13,7 +15,8 @@ export type IconLibrary =
   | 'ionicon'
   | 'feather'
   | 'ant-design'
-  | 'entypo';
+  | 'entypo'
+  | 'material-design-icons';
 
 export type IconProps = {
   name: string;
@@ -53,7 +56,9 @@ const Icon: React.FC<IconProps> = ({
       return <AntDesign {...props} name={name as any} />;
     case 'entypo':
       return <Entypo {...props} name={name as any} />;
-    default:
+    case 'material-design-icons':
+      return <MaterialDesignIcons {...props} name={name as any} />;
+      default:
       return <MaterialIcons {...props} name={name as any} />;
   }
 };

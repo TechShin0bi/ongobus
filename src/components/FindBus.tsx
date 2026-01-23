@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
-import { 
-  View, 
-  Text, 
-  TextInput, 
-  TouchableOpacity, 
-  StyleSheet, 
-  Dimensions, 
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Dimensions,
 } from 'react-native';
-import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
+import DateTimePicker, {
+  DateTimePickerEvent,
+} from '@react-native-community/datetimepicker';
 import Icon from './common/Icon';
+import { TextInput } from './common/TextInput';
 
 export type SearchData = {
   from: string;
   to: string;
-  date: Date|string;
+  date: Date | string;
   time: Date;
   passengers: string;
 };
@@ -21,7 +23,6 @@ export type SearchData = {
 type FindBusProps = {
   onSearch?: (searchData: SearchData) => void;
 };
-
 
 const { width } = Dimensions.get('window');
 
@@ -52,13 +53,13 @@ const FindBus: React.FC<FindBusProps> = ({ onSearch }) => {
       to,
       date,
       time,
-      passengers
+      passengers,
     };
-    
+
     if (onSearch) {
       onSearch(searchData);
     }
-    
+
     console.log('Search data:', {
       ...searchData,
       date: date.toDateString(),
@@ -69,45 +70,62 @@ const FindBus: React.FC<FindBusProps> = ({ onSearch }) => {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Find Bus</Text>
-      
+
       {/* From and To Inputs */}
       <View style={styles.locationContainer}>
         <View style={styles.inputContainer}>
           <Text style={styles.label}>From</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Enter departure location"
-            value={from}
-            onChangeText={(text: string) => setFrom(text)}
-          />
+          <View>
+            <TextInput
+              leftIcon={{
+                name: 'map-marker',
+                library: 'material-design-icons',
+              }}
+              // style={[styles.input, { paddingLeft: 35 }]}
+              placeholder="Enter departure location"
+              value={from}
+              onChangeText={(text: string) => setFrom(text)}
+            />
+          </View>
         </View>
-        
+
         <View style={styles.iconContainer}>
-          <Icon
-          library='ant-design'
-          name="swap" size={24} color="#666" />
+          <Icon library="ant-design" name="swap" size={24} color="#666" />
         </View>
-        
-        <View style={[styles.inputContainer, {flex: 1}]}>
+
+        <View style={[styles.inputContainer, { flex: 1 }]}>
           <Text style={styles.label}>To</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Enter destination"
-            value={to}
-            onChangeText={(text: string) => setTo(text)}
-          />
+          <View>
+            <TextInput
+              leftIcon={{
+                name: 'map-pin',
+                library: 'feather',
+              }}
+              // style={[styles.input, { paddingLeft: 35 }]}
+              placeholder="Enter destination"
+              value={to}
+              onChangeText={(text: string) => setTo(text)}
+            />
+          </View>
         </View>
       </View>
 
       {/* Date and Time Picker */}
       <View style={styles.datetimeContainer}>
-        <View style={[styles.inputContainer, {flex: 1, marginRight: 10}]}>
+        <View style={[styles.inputContainer, { flex: 1, marginRight: 10 }]}>
           <Text style={styles.label}>Date</Text>
-          <TouchableOpacity 
-            style={styles.dateTimeButton}
+          <TouchableOpacity
+            style={[styles.input, styles.inputWithIcon]}
             onPress={() => setShowDatePicker(true)}
           >
-            <Text>{date.toLocaleDateString()}</Text>
+            <Icon
+              library="feather"
+              name="calendar"
+              size={20}
+              color="#666"
+              // style={styles.inputIcon}
+            />
+            <Text style={{ marginLeft: 10 }}>{date.toDateString()}</Text>
           </TouchableOpacity>
           {showDatePicker && (
             <DateTimePicker
@@ -118,14 +136,26 @@ const FindBus: React.FC<FindBusProps> = ({ onSearch }) => {
             />
           )}
         </View>
-        
-        <View style={[styles.inputContainer, {flex: 1}]}>
+
+        <View style={[styles.inputContainer, { flex: 1 }]}>
           <Text style={styles.label}>Time</Text>
-          <TouchableOpacity 
-            style={styles.dateTimeButton}
+          <TouchableOpacity
+            style={[styles.input, styles.inputWithIcon]}
             onPress={() => setShowTimePicker(true)}
           >
-            <Text>{time.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</Text>
+            <Icon
+              library="feather"
+              name="clock"
+              size={20}
+              color="#666"
+              // style={styles.inputIcon}
+            />
+            <Text style={{ marginLeft: 10 }}>
+              {time.toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}
+            </Text>
           </TouchableOpacity>
           {showTimePicker && (
             <DateTimePicker
@@ -141,13 +171,19 @@ const FindBus: React.FC<FindBusProps> = ({ onSearch }) => {
       {/* Passengers */}
       <View style={styles.inputContainer}>
         <Text style={styles.label}>Passengers</Text>
-        <TextInput
-          style={[styles.input, {width: '100%'}]}
-          placeholder="Number of passengers"
-          keyboardType="numeric"
-          value={passengers}
-          onChangeText={(text: string) => setPassengers(text)}
-        />
+        <View >
+          <TextInput
+            leftIcon={{
+              name: 'account-multiple-outline',
+              library: 'material-design-icons',
+            }}
+            // style={styles.input}
+            placeholder="Number of passengers"
+            keyboardType="numeric"
+            value={passengers}
+            onChangeText={(text: string) => setPassengers(text)}
+          />
+        </View>
       </View>
 
       {/* Search Button */}
@@ -192,12 +228,26 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   input: {
+    flex: 1,
+    width: '100%',
     borderWidth: 1,
     borderColor: '#ddd',
     borderRadius: 8,
     padding: 12,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
+    color: '#333',
+    marginBottom: 15,
+  },
+  inputWithIcon: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    position: 'relative',
+    width: '100%',
+  },
+  inputIcon: {
+    position: 'absolute',
+    left: 12,
+    zIndex: 1,
   },
   iconContainer: {
     marginHorizontal: 8,

@@ -22,7 +22,8 @@ const AuthStack = () => {
   return (
     <>
       <Stack.Navigator
-        initialRouteName="Onboarding"
+        // initialRouteName="Onboarding"
+        initialRouteName='ResetPassword'
         screenOptions={{
           headerShown: false,
         //   cardStyle: { backgroundColor: '#fff' },

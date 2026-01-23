@@ -1,9 +1,11 @@
 import * as React from 'react';
-import { View, Text } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AuthStack from './AuthStcak';
 import { TabNavigator } from './TabNavigator';
 import TicketDetailScreen from '@screens/ticket/TicketDetailScreen';
+import BusDetailsScreen from '@screens/bus/BusDetailsScreen';
+import SearchResultScreen from '@screens/ticket/SearchResultScreen';
+import BookingPaymentScreen from '@screens/ticket/BookingPaymentScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -14,8 +16,11 @@ const RootStack = () => {
       headerShown: false,
     }}
     >
-      <Stack.Screen name="TabNavigator" component={TabNavigator} />
+      <Stack.Screen name="BookingPayment" component={BookingPaymentScreen} />
       <Stack.Screen name="AuthStack" component={AuthStack} />
+      <Stack.Screen name="BusDetails" component={BusDetailsScreen} />
+      <Stack.Screen name="SearchResult" component={SearchResultScreen} />
+      <Stack.Screen name="TabNavigator" component={TabNavigator} />
       <Stack.Screen 
         name="TicketDetail" 
         component={TicketDetailScreen} 

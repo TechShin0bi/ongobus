@@ -10,21 +10,21 @@ interface ActionButtonsProps {
 
 const ActionButtons: React.FC<ActionButtonsProps> = ({ onSkip, onNext, isLast }) => {
   const { t } = useTranslation();
-  
+
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.skipButton} onPress={onSkip}>
         <Text style={styles.skipText}>{t('onboarding.buttons.skip')}</Text>
       </TouchableOpacity>
-      
-      <TouchableOpacity 
-        style={styles.nextButton} 
+
+      <TouchableOpacity
+        style={styles.nextButton}
         onPress={onNext}
         activeOpacity={0.8}
       >
         <Text style={styles.nextButtonText}>
-          {isLast 
-            ? t('onboarding.buttons.getStarted') 
+          {isLast
+            ? t('onboarding.buttons.getStarted')
             : t('onboarding.buttons.next')}
         </Text>
       </TouchableOpacity>
@@ -41,14 +41,21 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   skipButton: {
-    padding: 10,
+    borderColor: '#FFAC1C',
+    borderWidth: 2,
+    paddingVertical: 16,
+    paddingHorizontal: 32,
+    borderRadius: 8,
+    minWidth: 160,
+    alignItems: 'center',
   },
   skipText: {
-    color: '#666',
+    color: '#FFF',
     fontSize: 16,
+    fontWeight: '700',
   },
   nextButton: {
-    backgroundColor: '#4A90E2',
+    backgroundColor: '#FFAC1C',
     paddingVertical: 16,
     paddingHorizontal: 32,
     borderRadius: 8,
@@ -58,7 +65,7 @@ const styles = StyleSheet.create({
   nextButtonText: {
     color: '#fff',
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
   },
 });
 

@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: '#4A90E2',
+    color: '#FFAC1C',
   },
   title: {
     fontSize: 24,
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   signupButton: {
-    backgroundColor: '#4A90E2',
+    backgroundColor: '#FFAC1C',
     marginTop: 20,
   },
   buttonDisabled: {
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   loginLink: {
-    color: '#4A90E2',
+    color: '#FFAC1C',
     fontWeight: '600',
   },
   termsText: {

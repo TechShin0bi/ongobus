@@ -62,7 +62,7 @@ const ForgotPasswordScreen = () => {
       <View style={styles.container}>
         <View style={styles.content}>
           <View style={styles.iconContainer}>
-            <Icon name="mail" size={60} color="#4A90E2" />
+            <Icon name="mail" size={60} color="#FFAC1C" />
           </View>
           <Text style={styles.title}>Check Your Email <Icon name="check-circle" size={24} color="#4CAF50" /></Text>
           <Text style={styles.subtitle}>
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 24,
-    color: '#4A90E2',
+    color: '#FFAC1C',
   },
   title: {
     fontSize: 24,
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   primaryButton: {
-    backgroundColor: '#4A90E2',
+    backgroundColor: '#FFAC1C',
   },
   buttonDisabled: {
     backgroundColor: '#a0c4ff',
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   loginLink: {
-    color: '#4A90E2',
+    color: '#FFAC1C',
     fontWeight: '600',
   },
   content: {
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   resendLink: {
-    color: '#4A90E2',
+    color: '#FFAC1C',
     fontWeight: '600',
   },
 });

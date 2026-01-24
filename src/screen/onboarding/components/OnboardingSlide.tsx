@@ -49,6 +49,10 @@ const styles = StyleSheet.create({
   },
   image: {
     width: '80%',
+    height: '60%',
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: '#FFAC1C',
     aspectRatio: 1,
   },
   textContainer: {
@@ -58,13 +62,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#333',
+    color: '#FFF',
     textAlign: 'center',
     marginBottom: 16,
   },
   description: {
     fontSize: 16,
-    color: '#666',
+    color: '#FFF',
     textAlign: 'center',
     lineHeight: 24,
   },

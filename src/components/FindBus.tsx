@@ -69,7 +69,7 @@ const FindBus: React.FC<FindBusProps> = ({ onSearch }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Find Bus</Text>
+      <Text style={styles.title}>Where are you going?</Text>
 
       {/* From and To Inputs */}
       <View style={styles.locationContainer}>
@@ -78,8 +78,8 @@ const FindBus: React.FC<FindBusProps> = ({ onSearch }) => {
           <View>
             <TextInput
               leftIcon={{
-                name: 'map-marker',
-                library: 'material-design-icons',
+                name: 'map-pin',
+                library: 'feather',
               }}
               // style={[styles.input, { paddingLeft: 35 }]}
               placeholder="Enter departure location"
@@ -123,7 +123,7 @@ const FindBus: React.FC<FindBusProps> = ({ onSearch }) => {
               name="calendar"
               size={20}
               color="#666"
-              // style={styles.inputIcon}
+            // style={styles.inputIcon}
             />
             <Text style={{ marginLeft: 10 }}>{date.toDateString()}</Text>
           </TouchableOpacity>
@@ -148,7 +148,7 @@ const FindBus: React.FC<FindBusProps> = ({ onSearch }) => {
               name="clock"
               size={20}
               color="#666"
-              // style={styles.inputIcon}
+            // style={styles.inputIcon}
             />
             <Text style={{ marginLeft: 10 }}>
               {time.toLocaleTimeString([], {
@@ -174,8 +174,8 @@ const FindBus: React.FC<FindBusProps> = ({ onSearch }) => {
         <View >
           <TextInput
             leftIcon={{
-              name: 'account-multiple-outline',
-              library: 'material-design-icons',
+              name: 'users',
+              library: 'feather',
             }}
             // style={styles.input}
             placeholder="Number of passengers"
@@ -211,7 +211,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 20,
     color: '#333',
-    textAlign: 'center',
   },
   locationContainer: {
     flexDirection: 'row',

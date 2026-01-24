@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Platform } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { HomeScreen } from '@screens/home/HomeScreen';
 import { TicketScreen } from '@screens/ticket/TicketScreen';
@@ -22,16 +22,25 @@ export const TabNavigator = () => {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-
-        tabBarShowLabel: true,
-        tabBarLabelStyle: styles.label,
-
+        tabBarShowLabel: false,
+        
+        // Tab Bar Appearance
         tabBarStyle: styles.tabBar,
+        tabBarItemStyle: {
+          marginVertical: 10,
+        },
+        sceneStyle: {
+          paddingBottom: 90,
+        },
+        
+        
+        // Remove default padding for absolute centering
+        tabBarSafeAreaInsets: { bottom: 0 }, 
 
-        tabBarActiveTintColor: '#007AFF',
-        tabBarInactiveTintColor: '#8E8E93',
+        tabBarActiveTintColor: '#60A5FA', // Sky Blue
+        tabBarInactiveTintColor: '#94A3B8', // Slate Gray
 
-        tabBarIcon: ({ focused, color }) => {
+        tabBarIcon: ({ focused }) => {
           let iconName: string = 'home-outline';
 
           switch (route.name) {
@@ -47,73 +56,80 @@ export const TabNavigator = () => {
           }
 
           return (
-            <View
-              style={[
-                styles.iconWrapper,
-                focused && styles.iconWrapperActive,
-              ]}
-            >
-              <Icon
-                library="ionicon"
-                name={iconName}
-                size={22}
-                color={focused ? '#007AFF' : '#8E8E93'}
-              />
+            <View style={styles.centerHelper}>
+              <View
+                style={[
+                  styles.iconWrapper,
+                  focused && styles.iconWrapperActive,
+                ]}
+              >
+                <Icon
+                  library="ionicon"
+                  name={iconName}
+                  size={30}
+                  // Focused: Bright White/Blue, Unfocused: Muted Slate
+                  color={focused ? '#FFFFFF' : '#94A3B8'} 
+                />
+              </View>
             </View>
           );
         },
       })}
     >
-      <Tab.Screen
-        name="Home"
-        component={HomeScreen}
-        options={{ title: t('home.title') }}
-      />
-
-      <Tab.Screen
-        name="Ticket"
-        component={TicketScreen}
-        options={{ title: t('tabs.tickets') }}
-      />
-
-      <Tab.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={{ title: t('tabs.profile') }}
-      />
+      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Ticket" component={TicketScreen} />
+      <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>
   );
 };
 
 const styles = StyleSheet.create({
   tabBar: {
-    height: 72,
-    paddingBottom: 10,
-    paddingTop: 8,
+    position: 'absolute',
+    left: 20,
+    right: 20,
+    bottom: 35,
+    height: 70,
+    borderRadius: 24,
+    
+    // Background Color: Deep Midnight Navy
+    backgroundColor: '#0F172A', 
+    marginHorizontal: 20,
+    
     borderTopWidth: 0,
-    backgroundColor: '#FFFFFF',
-
+    
+    // Premium Shadow
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: -3 },
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
-    elevation: 10,
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.3,
+    shadowRadius: 16,
+    elevation: 15,
+
+    // Border for "Glass" definition
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.1)',
+    overflow: 'hidden',
   },
 
-  label: {
-    fontSize: 11,
-    fontWeight: '500',
+  centerHelper: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    // height: Platform.OS === 'ios' ? 90 : '100%', 
+    width: '100%',
   },
 
   iconWrapper: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
+    width: 52,
+    height: 52,
+    borderRadius: 16, // Squircle shape for modern feel
     justifyContent: 'center',
+    alignItems: 'center',
   },
 
   iconWrapperActive: {
-    backgroundColor: 'rgba(0, 122, 255, 0.12)',
+    // Semi-transparent highlight
+    backgroundColor: 'rgba(96, 165, 250, 0.2)', 
+    transform: [{ scale: 1.1 }],
   },
 });

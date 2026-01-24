@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
-import { 
-  View, 
-  Text, 
-  TouchableOpacity, 
-  StyleSheet, 
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
   Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Alert
+  Alert,
+  ImageBackground
 } from 'react-native';
 import { TextInput } from '@components/common/TextInput';
 import Card from '@components/common/Card';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { logo } from '../../assets';
+import { beautifulRoadBg, logo } from '../../assets';
 import { useTranslation } from '@hooks/useTranslation';
 
 type AuthStackParamList = {
@@ -33,10 +34,7 @@ const LoginScreen = () => {
   const { t } = useTranslation();
 
   const handleLogin = () => {
-    // Implement login logic here
-    console.log('Login with:', { email, password });
-    // On successful login:
-    // navigation.replace('Home');
+    navigation.navigate('Home')
   };
 
   return (
@@ -44,13 +42,18 @@ const LoginScreen = () => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={styles.container}
     >
-      <ScrollView 
+      <ImageBackground
+        source={beautifulRoadBg}
+        style={styles.background}
+        resizeMode="cover"
+      />
+      <ScrollView
         contentContainerStyle={styles.scrollContainer}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.logoContainer}>
-          <Image 
-            source={logo} 
+          <Image
+            source={logo}
             style={styles.logo}
           />
           <Text style={styles.title}>{t('auth.login.title')}</Text>
@@ -59,40 +62,40 @@ const LoginScreen = () => {
 
         <Card style={styles.card}>
           <View style={styles.formContainer}>
-          <TextInput
-            leftIcon={{ name: 'mail', library: 'feather' }}
-            containerStyle={styles.inputContainer}
-            inputStyle={styles.input}
-            placeholder={t('auth.login.email')}
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
+            <TextInput
+              leftIcon={{ name: 'mail', library: 'feather' }}
+              containerStyle={styles.inputContainer}
+              inputStyle={styles.input}
+              placeholder={t('auth.login.email')}
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+            />
 
-          <TextInput
-            leftIcon={{ name: 'lock-closed', library: 'ionicon' }}
-            containerStyle={styles.inputContainer}
-            inputStyle={styles.input}
-            placeholder={t('auth.login.password')}
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-          />
+            <TextInput
+              leftIcon={{ name: 'lock-closed', library: 'ionicon' }}
+              containerStyle={styles.inputContainer}
+              inputStyle={styles.input}
+              placeholder={t('auth.login.password')}
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+            />
 
-          <TouchableOpacity 
-            style={styles.forgotPassword}
-            onPress={() => navigation.navigate('ForgotPassword')}
-          >
-            <Text style={styles.forgotPasswordText}>{t('auth.login.forgotPassword')}</Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.forgotPassword}
+              onPress={() => navigation.navigate('ForgotPassword')}
+            >
+              <Text style={styles.forgotPasswordText}>{t('auth.login.forgotPassword')}</Text>
+            </TouchableOpacity>
 
-          <TouchableOpacity 
-            style={[styles.button, styles.loginButton]}
-            onPress={handleLogin}
-          >
-            <Text style={styles.buttonText}>{t('auth.login.loginButton')}</Text>
-          </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.button, styles.loginButton]}
+              onPress={handleLogin}
+            >
+              <Text style={styles.buttonText}>{t('auth.login.loginButton')}</Text>
+            </TouchableOpacity>
           </View>
         </Card>
 
@@ -110,7 +113,17 @@ const LoginScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: 'rgba(0, 0, 0)',
+  },
+  background: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    width: '100%',
+    height: '100%',
+    opacity: 0.6,
   },
   scrollContainer: {
     flexGrow: 1,
@@ -130,12 +143,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#333',
+    color: '#fff',
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: '#fff',
   },
   formContainer: {
     width: '100%',
@@ -157,7 +170,6 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    backgroundColor: '#f9f9f9',
   },
   passwordContainer: {
     flexDirection: 'row',
@@ -176,7 +188,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   forgotPasswordText: {
-    color: '#4A90E2',
+    color: '#000',
     fontSize: 14,
   },
   button: {
@@ -186,7 +198,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   loginButton: {
-    backgroundColor: '#4A90E2',
+    backgroundColor: '#FFAC1C',
   },
   buttonText: {
     color: '#fff',
@@ -201,10 +213,10 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   signupText: {
-    color: '#666',
+    color: '#fff',
   },
   signupLink: {
-    color: '#4A90E2',
+    color: '#FFAC1C',
     fontWeight: '600',
   },
 });

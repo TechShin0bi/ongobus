@@ -31,16 +31,14 @@ const AuthStack = () => {
         <Stack.Screen 
           name="Onboarding" 
           component={OnboardingScreen} 
-          options={{ headerShown: false }}
         />
         <Stack.Screen 
           name="Login" 
           component={LoginScreen} 
           options={{ 
-            headerShown: true,
             headerTitle: '',
             headerBackTitle: 'Back',
-            headerTintColor: '#4A90E2',
+            headerTintColor: '#FFAC1C',
             headerStyle: {
             //   elevation: 0,
             //   shadowOpacity: 0,
@@ -55,7 +53,7 @@ const AuthStack = () => {
             headerShown: true,
             headerTitle: '',
             headerBackTitle: 'Back',
-            headerTintColor: '#4A90E2',
+            headerTintColor: '#FFAC1C',
             headerStyle: {
             //   elevation: 0,
             //   shadowOpacity: 0,
@@ -70,7 +68,7 @@ const AuthStack = () => {
             headerShown: true,
             headerTitle: '',
             headerBackTitle: 'Back',
-            headerTintColor: '#4A90E2',
+            headerTintColor: '#FFAC1C',
             headerStyle: {
             //   elevation: 0,
             //   shadowOpacity: 0,
@@ -85,7 +83,7 @@ const AuthStack = () => {
             headerShown: true,
             headerTitle: '',
             headerBackTitle: 'Back',
-            headerTintColor: '#4A90E2',
+            headerTintColor: '#FFAC1C',
             headerStyle: {
             //   elevation: 0,
             //   shadowOpacity: 0,
